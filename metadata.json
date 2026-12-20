@@ -1,0 +1,6 @@
+{
+  "name": "CampusBrief",
+  "description": "An Android-ready college email summarizer that connects read-only to Gmail to create daily briefings, extract deadlines, filter campus noise, and export reminders to your calendar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
