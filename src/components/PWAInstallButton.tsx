@@ -32,7 +32,7 @@ export function PWAInstallButton({ variant = 'subtle' }: PWAInstallButtonProps) 
         >
           <span className="flex items-center gap-2.5">
             <Smartphone className="w-4 h-4 shrink-0" />
-            <span className="whitespace-nowrap">Install Android App</span>
+            <span className="whitespace-nowrap">Add to Home Screen</span>
           </span>
           <Download className="w-4 h-4 shrink-0" />
         </button>
@@ -49,8 +49,8 @@ export function PWAInstallButton({ variant = 'subtle' }: PWAInstallButtonProps) 
           onClick={handleClick}
           className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <Download className="w-4 h-4 shrink-0" />
-          <span>Install App</span>
+          <Smartphone className="w-4 h-4 shrink-0" />
+          <span>Add to Phone</span>
         </button>
         {showGuide && <InstallGuideModal env={env} onClose={() => setShowGuide(false)} />}
       </>
@@ -64,8 +64,8 @@ export function PWAInstallButton({ variant = 'subtle' }: PWAInstallButtonProps) 
         onClick={handleClick}
         className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
-        <Download className="w-3.5 h-3.5 shrink-0" />
-        <span>Install</span>
+        <Smartphone className="w-3.5 h-3.5 shrink-0" />
+        <span>Add app</span>
       </button>
       {showGuide && <InstallGuideModal env={env} onClose={() => setShowGuide(false)} />}
     </>
@@ -92,8 +92,8 @@ function InstallGuideModal({ env, onClose }: { env: InstallEnv; onClose: () => v
   const title = env.isIOS
     ? 'Add to iPhone Home Screen'
     : env.isInIframe || env.isInAppBrowser
-      ? 'Open in Chrome to install'
-      : 'Install on Android';
+      ? 'Open in Chrome to add app'
+      : 'Add to Android Home Screen';
 
   return (
     <div
@@ -101,7 +101,7 @@ function InstallGuideModal({ env, onClose }: { env: InstallEnv; onClose: () => v
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Install CampusBrief on your phone"
+      aria-label="Add CampusBrief to your phone"
     >
       <div
         className="animate-sheet-up w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl max-h-[90vh] overflow-y-auto"
@@ -158,9 +158,9 @@ function InstallGuideModal({ env, onClose }: { env: InstallEnv; onClose: () => v
           </ol>
         ) : env.isInIframe || env.isInAppBrowser ? (
           <ol className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            <li>1. Tap <strong>Copy link</strong> below.</li>
+            <li>1. Tap <strong>Copy app link</strong> below.</li>
             <li>2. Open the <strong>Chrome</strong> app on your phone and paste the link in the address bar.</li>
-            <li>3. Tap <strong>Install</strong>, or tap Chrome&apos;s <strong>⋮</strong> menu next to the address bar → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</li>
+            <li>3. Tap Chrome&apos;s <strong>⋮</strong> menu next to the address bar → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</li>
           </ol>
         ) : env.isSamsungBrowser ? (
           <ol className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -180,6 +180,10 @@ function InstallGuideModal({ env, onClose }: { env: InstallEnv; onClose: () => v
             <li>3. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
           </ol>
         )}
+
+        <div className="mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 px-3.5 py-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          This adds CampusBrief as a full-screen web app — it does <strong>not</strong> download an <code>.apk</code> file. If you want an actual <code>.apk</code>, paste the copied link into <strong>pwabuilder.com</strong> → Package for Stores → Android.
+        </div>
 
         {appUrl && (
           <div className="mt-4 flex gap-2">
